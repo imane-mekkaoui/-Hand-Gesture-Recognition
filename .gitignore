@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 20 000 images (~1,1 Go) : trop lourd pour GitHub
+Data/
