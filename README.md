@@ -10,8 +10,8 @@ Cloner le dépôt, puis récupérer le modèle Random Forest suivi par Git LFS :
 
 ```powershell
 git lfs install
-git clone https://github.com/imane-mekkaoui/projet-computervision.git
-cd projet-computervision
+git clone https://github.com/imane-mekkaoui/-Hand-Gesture-Recognition.git
+cd -- -Hand-Gesture-Recognition
 git lfs pull
 ```
 
