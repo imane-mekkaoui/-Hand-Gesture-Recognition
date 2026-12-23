@@ -17,6 +17,22 @@ git lfs pull
 
 Les images brutes ne sont pas dans ce dépôt. L'application de démonstration utilise les modèles déjà enregistrés dans `models/` et le fichier `datasets/prepared/classes.json`.
 
+## Datasets
+
+Les images restent hors de GitHub. Elles se téléchargent depuis les sources officielles :
+
+- ASL-HG : [https://huggingface.co/datasets/juanjodurillo/asl-hg](https://huggingface.co/datasets/juanjodurillo/asl-hg)
+- LeapGestRecog : [https://www.kaggle.com/datasets/gti-upm/leapgestrecog](https://www.kaggle.com/datasets/gti-upm/leapgestrecog)
+- HaGRID : [https://github.com/hukenovs/hagrid](https://github.com/hukenovs/hagrid)
+
+Après téléchargement, placer les fichiers dans :
+
+```text
+datasets/raw/asl_hg_hf/
+datasets/raw/leapGestRecog/
+datasets/raw/hagrid_v2_512px/
+```
+
 Dans le dossier du projet :
 
 ```powershell
