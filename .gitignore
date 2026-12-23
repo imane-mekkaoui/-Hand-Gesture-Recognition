@@ -1,12 +1,16 @@
 .venv/
+venv/
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
 .cursor/
 .env
 .env.*
 _preview_check.jpg
 
-# Images et tables trop volumineuses pour GitHub.
+# Images trop lourdes pour GitHub.
+Data/
 datasets/raw/
 datasets/features/
 datasets/landmarks/
