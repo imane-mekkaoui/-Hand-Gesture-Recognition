@@ -1,0 +1,96 @@
+{
+  "dataset": "HaGRIDv2 512px local subset",
+  "role": "primary local HaGRID source for this project",
+  "copied_at": "2026-12-22",
+  "copy_mode": "copy, originals kept",
+  "source_path": "C:\\Users\\dell\\Documents\\computer-vision\\projet\\Data\\_telechargement",
+  "project_path": "datasets/raw/hagrid_v2_512px",
+  "format": "Hugging Face parquet with embedded JPEG bytes",
+  "images_extracted": false,
+  "note": "This is a local 512px subset, not the full HaGRIDv2 corpus of 1,086,158 images and not the official ~119.4 GB 512px release.",
+  "splits": {
+    "train": {
+      "parquet_files": 20,
+      "rows": 83964,
+      "bytes": 9892525642
+    },
+    "val": {
+      "parquet_files": 1,
+      "rows": 1700,
+      "bytes": 199182259
+    },
+    "test": {
+      "parquet_files": 1,
+      "rows": 3400,
+      "bytes": 400184101
+    }
+  },
+  "total_images": 89064,
+  "n_labels": 34,
+  "label_names": [
+    "call",
+    "dislike",
+    "fist",
+    "four",
+    "grabbing",
+    "grip",
+    "hand_heart",
+    "hand_heart2",
+    "holy",
+    "like",
+    "little_finger",
+    "middle_finger",
+    "mute",
+    "no_gesture",
+    "ok",
+    "one",
+    "palm",
+    "peace",
+    "peace_inverted",
+    "point",
+    "rock",
+    "stop",
+    "stop_inverted",
+    "take_picture",
+    "three",
+    "three2",
+    "three3",
+    "three_gun",
+    "thumb_index",
+    "thumb_index2",
+    "timeout",
+    "two_up",
+    "two_up_inverted",
+    "xsign"
+  ],
+  "class_balance": {
+    "train": "2500 images per class, except no_gesture (label 13) = 1464",
+    "val": "50 images per class",
+    "test": "100 images per class"
+  },
+  "sample_min_side_px": 512,
+  "columns": ["image.bytes", "image.path", "label", "file_name"],
+  "annotations": {
+    "zip": "annotations_v2.zip",
+    "zip_bytes": 719041314,
+    "zip_sha256": "ca27a177cc9f061e92d59f6a7d9b1b10fe2ee8289ab5f2068cde6ab197d2a286",
+    "extracted_dir": "annotations",
+    "official_json_per_split": 34,
+    "jupyter_checkpoint_json": 0,
+    "parquet_uuids_found_in_annotations": {
+      "train": 83964,
+      "val": 1700,
+      "test": 3400
+    },
+    "annotation_ids_cover_full_corpus_not_only_subset": {
+      "train": 821458,
+      "val": 99200,
+      "test": 165500
+    }
+  },
+  "integrity": {
+    "parquet_sha256_match_source": true,
+    "annotations_zip_sha256_match_source": true,
+    "source_still_present": true
+  }
+}

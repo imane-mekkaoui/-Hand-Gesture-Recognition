@@ -1,0 +1,38 @@
+{
+  "dataset": "ASL-HG Hugging Face reformatted split",
+  "source": "https://huggingface.co/datasets/juanjodurillo/asl-hg",
+  "original_source": "https://data.mendeley.com/datasets/j4y5w2c8w9",
+  "doi": "10.17632/j4y5w2c8w9.1",
+  "license": "CC BY 4.0",
+  "project_path": "datasets/raw/asl_hg_hf",
+  "format": "Hugging Face parquet with embedded processed images",
+  "images_extracted": false,
+  "n_images": 36000,
+  "n_classes": 36,
+  "classes": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"],
+  "n_participants": 10,
+  "splits": {
+    "train": {
+      "file": "data/train-00000-of-00001.parquet",
+      "rows": 28800,
+      "bytes": 307550629,
+      "sha256": "d581db0f2ab81e99557e66ce9ff84bc1743d8dd6c2ca0fd706416c5c96db1c45",
+      "participants": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"],
+      "images_per_class": 800
+    },
+    "test": {
+      "file": "data/test-00000-of-00001.parquet",
+      "rows": 7200,
+      "bytes": 64330697,
+      "sha256": "3abb81ee4090fea71d34ccd93c4f471d3ef332f64351b45c6413a32a0daa0d8d",
+      "participants": ["P9", "P10"],
+      "images_per_class": 200
+    }
+  },
+  "split_policy": "participant-disjoint: P1-P8 train, P9-P10 test",
+  "integrity": {
+    "parquet_sha256_match_split_audit": true,
+    "verified_at": "2026-12-22"
+  },
+  "note": "This is the processed Hugging Face release, not the raw Mendeley ZIP. The raw ZIP remains outside the project at computer_vision_projet/data/raw/ASL_Raw_Images.zip."
+}

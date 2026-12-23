@@ -1,0 +1,36 @@
+{
+  "dataset": "LeapGestRecog",
+  "copied_at": "2026-12-22",
+  "copy_mode": "copy, originals kept",
+  "source_path": "C:\\Users\\dell\\Documents\\computer-vision\\projet\\Data\\leapGestRecog",
+  "project_path": "datasets/raw/leapGestRecog",
+  "format": "PNG infrared images",
+  "n_images": 20000,
+  "bytes": 1144832570,
+  "n_subjects": 10,
+  "subjects": ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09"],
+  "n_gestures": 10,
+  "gestures": [
+    "01_palm",
+    "02_l",
+    "03_fist",
+    "04_fist_moved",
+    "05_thumb",
+    "06_index",
+    "07_ok",
+    "08_palm_moved",
+    "09_c",
+    "10_down"
+  ],
+  "images_per_subject": 2000,
+  "images_per_gesture": 2000,
+  "images_per_subject_gesture": 200,
+  "image_size": "640x240",
+  "image_mode": "L",
+  "integrity": {
+    "sha256_match_source": true,
+    "hash_matches": 20000,
+    "bad_images": 0,
+    "source_still_present": true
+  }
+}

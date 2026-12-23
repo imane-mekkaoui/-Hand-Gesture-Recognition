@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.cursor/
+.env
+.env.*
+_preview_check.jpg
+
+# Images et tables trop volumineuses pour GitHub.
+datasets/raw/
+datasets/features/
+datasets/landmarks/

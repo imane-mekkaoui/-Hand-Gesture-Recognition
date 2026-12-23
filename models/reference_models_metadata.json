@@ -1,0 +1,710 @@
+{
+  "purpose": "modeles de reference pour l'application de demonstration",
+  "split_used_for_fit": "train",
+  "test_used": false,
+  "n_train_usable": 92295,
+  "n_features": 97,
+  "features": [
+    "h0_orient",
+    "h0_lm1_x",
+    "h0_lm1_y",
+    "h0_lm1_z",
+    "h0_lm2_x",
+    "h0_lm2_y",
+    "h0_lm2_z",
+    "h0_lm3_x",
+    "h0_lm3_y",
+    "h0_lm3_z",
+    "h0_lm4_x",
+    "h0_lm4_y",
+    "h0_lm4_z",
+    "h0_lm5_x",
+    "h0_lm5_y",
+    "h0_lm5_z",
+    "h0_lm6_x",
+    "h0_lm6_y",
+    "h0_lm6_z",
+    "h0_lm7_x",
+    "h0_lm7_y",
+    "h0_lm7_z",
+    "h0_lm8_x",
+    "h0_lm8_y",
+    "h0_lm8_z",
+    "h0_lm9_y",
+    "h0_lm9_z",
+    "h0_lm10_x",
+    "h0_lm10_y",
+    "h0_lm10_z",
+    "h0_lm11_x",
+    "h0_lm11_y",
+    "h0_lm11_z",
+    "h0_lm12_x",
+    "h0_lm12_y",
+    "h0_lm12_z",
+    "h0_lm13_x",
+    "h0_lm13_y",
+    "h0_lm13_z",
+    "h0_lm14_x",
+    "h0_lm14_y",
+    "h0_lm14_z",
+    "h0_lm15_x",
+    "h0_lm15_y",
+    "h0_lm15_z",
+    "h0_lm16_x",
+    "h0_lm16_y",
+    "h0_lm16_z",
+    "h0_lm17_x",
+    "h0_lm17_y",
+    "h0_lm17_z",
+    "h0_lm18_x",
+    "h0_lm18_y",
+    "h0_lm18_z",
+    "h0_lm19_x",
+    "h0_lm19_y",
+    "h0_lm19_z",
+    "h0_lm20_x",
+    "h0_lm20_y",
+    "h0_lm20_z",
+    "h0_ext_thumb",
+    "h0_ext_index",
+    "h0_ext_middle",
+    "h0_ext_ring",
+    "h0_ext_pinky",
+    "h0_ang_thumb_mcp",
+    "h0_ang_thumb_pip",
+    "h0_ang_thumb_dip",
+    "h0_ang_index_mcp",
+    "h0_ang_index_pip",
+    "h0_ang_index_dip",
+    "h0_ang_middle_mcp",
+    "h0_ang_middle_pip",
+    "h0_ang_middle_dip",
+    "h0_ang_ring_mcp",
+    "h0_ang_ring_pip",
+    "h0_ang_ring_dip",
+    "h0_ang_pinky_mcp",
+    "h0_ang_pinky_pip",
+    "h0_ang_pinky_dip",
+    "h0_tip_thumb_index",
+    "h0_tip_thumb_middle",
+    "h0_tip_thumb_ring",
+    "h0_tip_thumb_pinky",
+    "h0_tip_index_middle",
+    "h0_tip_index_ring",
+    "h0_tip_index_pinky",
+    "h0_tip_middle_ring",
+    "h0_tip_middle_pinky",
+    "h0_tip_ring_pinky",
+    "h0_tip_palm_thumb",
+    "h0_tip_palm_index",
+    "h0_tip_palm_middle",
+    "h0_tip_palm_ring",
+    "h0_tip_palm_pinky",
+    "h0_handedness_code",
+    "n_hands"
+  ],
+  "classes": [
+    {
+      "index": 0,
+      "id": "hagrid:call",
+      "source": "hagrid_v2_512px",
+      "name": "call",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 1,
+      "id": "hagrid:dislike",
+      "source": "hagrid_v2_512px",
+      "name": "dislike",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 2,
+      "id": "hagrid:fist",
+      "source": "hagrid_v2_512px",
+      "name": "fist",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 3,
+      "id": "hagrid:four",
+      "source": "hagrid_v2_512px",
+      "name": "four",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 4,
+      "id": "hagrid:grabbing",
+      "source": "hagrid_v2_512px",
+      "name": "grabbing",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 5,
+      "id": "hagrid:grip",
+      "source": "hagrid_v2_512px",
+      "name": "grip",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 6,
+      "id": "hagrid:hand_heart",
+      "source": "hagrid_v2_512px",
+      "name": "hand_heart",
+      "hands": "two",
+      "type": "static_gesture"
+    },
+    {
+      "index": 7,
+      "id": "hagrid:hand_heart2",
+      "source": "hagrid_v2_512px",
+      "name": "hand_heart2",
+      "hands": "two",
+      "type": "static_gesture"
+    },
+    {
+      "index": 8,
+      "id": "hagrid:holy",
+      "source": "hagrid_v2_512px",
+      "name": "holy",
+      "hands": "two",
+      "type": "static_gesture"
+    },
+    {
+      "index": 9,
+      "id": "hagrid:like",
+      "source": "hagrid_v2_512px",
+      "name": "like",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 10,
+      "id": "hagrid:little_finger",
+      "source": "hagrid_v2_512px",
+      "name": "little_finger",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 11,
+      "id": "hagrid:middle_finger",
+      "source": "hagrid_v2_512px",
+      "name": "middle_finger",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 12,
+      "id": "hagrid:mute",
+      "source": "hagrid_v2_512px",
+      "name": "mute",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 13,
+      "id": "hagrid:ok",
+      "source": "hagrid_v2_512px",
+      "name": "ok",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 14,
+      "id": "hagrid:one",
+      "source": "hagrid_v2_512px",
+      "name": "one",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 15,
+      "id": "hagrid:palm",
+      "source": "hagrid_v2_512px",
+      "name": "palm",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 16,
+      "id": "hagrid:peace",
+      "source": "hagrid_v2_512px",
+      "name": "peace",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 17,
+      "id": "hagrid:peace_inverted",
+      "source": "hagrid_v2_512px",
+      "name": "peace_inverted",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 18,
+      "id": "hagrid:point",
+      "source": "hagrid_v2_512px",
+      "name": "point",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 19,
+      "id": "hagrid:rock",
+      "source": "hagrid_v2_512px",
+      "name": "rock",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 20,
+      "id": "hagrid:stop",
+      "source": "hagrid_v2_512px",
+      "name": "stop",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 21,
+      "id": "hagrid:stop_inverted",
+      "source": "hagrid_v2_512px",
+      "name": "stop_inverted",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 22,
+      "id": "hagrid:take_picture",
+      "source": "hagrid_v2_512px",
+      "name": "take_picture",
+      "hands": "two",
+      "type": "static_gesture"
+    },
+    {
+      "index": 23,
+      "id": "hagrid:three",
+      "source": "hagrid_v2_512px",
+      "name": "three",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 24,
+      "id": "hagrid:three2",
+      "source": "hagrid_v2_512px",
+      "name": "three2",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 25,
+      "id": "hagrid:three3",
+      "source": "hagrid_v2_512px",
+      "name": "three3",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 26,
+      "id": "hagrid:three_gun",
+      "source": "hagrid_v2_512px",
+      "name": "three_gun",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 27,
+      "id": "hagrid:thumb_index",
+      "source": "hagrid_v2_512px",
+      "name": "thumb_index",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 28,
+      "id": "hagrid:thumb_index2",
+      "source": "hagrid_v2_512px",
+      "name": "thumb_index2",
+      "hands": "two",
+      "type": "static_gesture"
+    },
+    {
+      "index": 29,
+      "id": "hagrid:timeout",
+      "source": "hagrid_v2_512px",
+      "name": "timeout",
+      "hands": "two",
+      "type": "static_gesture"
+    },
+    {
+      "index": 30,
+      "id": "hagrid:two_up",
+      "source": "hagrid_v2_512px",
+      "name": "two_up",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 31,
+      "id": "hagrid:two_up_inverted",
+      "source": "hagrid_v2_512px",
+      "name": "two_up_inverted",
+      "hands": "one",
+      "type": "static_gesture"
+    },
+    {
+      "index": 32,
+      "id": "hagrid:xsign",
+      "source": "hagrid_v2_512px",
+      "name": "xsign",
+      "hands": "two",
+      "type": "static_gesture"
+    },
+    {
+      "index": 33,
+      "id": "asl_hg:0",
+      "source": "asl_hg",
+      "name": "0",
+      "hands": "two",
+      "type": "static_digit"
+    },
+    {
+      "index": 34,
+      "id": "asl_hg:A",
+      "source": "asl_hg",
+      "name": "A",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 35,
+      "id": "asl_hg:B",
+      "source": "asl_hg",
+      "name": "B",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 36,
+      "id": "asl_hg:C",
+      "source": "asl_hg",
+      "name": "C",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 37,
+      "id": "asl_hg:D",
+      "source": "asl_hg",
+      "name": "D",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 38,
+      "id": "asl_hg:E",
+      "source": "asl_hg",
+      "name": "E",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 39,
+      "id": "asl_hg:F",
+      "source": "asl_hg",
+      "name": "F",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 40,
+      "id": "asl_hg:G",
+      "source": "asl_hg",
+      "name": "G",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 41,
+      "id": "asl_hg:H",
+      "source": "asl_hg",
+      "name": "H",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 42,
+      "id": "asl_hg:I",
+      "source": "asl_hg",
+      "name": "I",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 43,
+      "id": "asl_hg:J",
+      "source": "asl_hg",
+      "name": "J",
+      "hands": "one",
+      "type": "motion_letter_as_still"
+    },
+    {
+      "index": 44,
+      "id": "asl_hg:K",
+      "source": "asl_hg",
+      "name": "K",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 45,
+      "id": "asl_hg:L",
+      "source": "asl_hg",
+      "name": "L",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 46,
+      "id": "asl_hg:M",
+      "source": "asl_hg",
+      "name": "M",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 47,
+      "id": "asl_hg:N",
+      "source": "asl_hg",
+      "name": "N",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 48,
+      "id": "asl_hg:O",
+      "source": "asl_hg",
+      "name": "O",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 49,
+      "id": "asl_hg:P",
+      "source": "asl_hg",
+      "name": "P",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 50,
+      "id": "asl_hg:Q",
+      "source": "asl_hg",
+      "name": "Q",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 51,
+      "id": "asl_hg:R",
+      "source": "asl_hg",
+      "name": "R",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 52,
+      "id": "asl_hg:S",
+      "source": "asl_hg",
+      "name": "S",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 53,
+      "id": "asl_hg:T",
+      "source": "asl_hg",
+      "name": "T",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 54,
+      "id": "asl_hg:U",
+      "source": "asl_hg",
+      "name": "U",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 55,
+      "id": "asl_hg:V",
+      "source": "asl_hg",
+      "name": "V",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 56,
+      "id": "asl_hg:W",
+      "source": "asl_hg",
+      "name": "W",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 57,
+      "id": "asl_hg:X",
+      "source": "asl_hg",
+      "name": "X",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 58,
+      "id": "asl_hg:Y",
+      "source": "asl_hg",
+      "name": "Y",
+      "hands": "one",
+      "type": "static_letter"
+    },
+    {
+      "index": 59,
+      "id": "asl_hg:Z",
+      "source": "asl_hg",
+      "name": "Z",
+      "hands": "one",
+      "type": "motion_letter_as_still"
+    }
+  ],
+  "class_ids": [
+    "hagrid:call",
+    "hagrid:dislike",
+    "hagrid:fist",
+    "hagrid:four",
+    "hagrid:grabbing",
+    "hagrid:grip",
+    "hagrid:hand_heart",
+    "hagrid:hand_heart2",
+    "hagrid:holy",
+    "hagrid:like",
+    "hagrid:little_finger",
+    "hagrid:middle_finger",
+    "hagrid:mute",
+    "hagrid:ok",
+    "hagrid:one",
+    "hagrid:palm",
+    "hagrid:peace",
+    "hagrid:peace_inverted",
+    "hagrid:point",
+    "hagrid:rock",
+    "hagrid:stop",
+    "hagrid:stop_inverted",
+    "hagrid:take_picture",
+    "hagrid:three",
+    "hagrid:three2",
+    "hagrid:three3",
+    "hagrid:three_gun",
+    "hagrid:thumb_index",
+    "hagrid:thumb_index2",
+    "hagrid:timeout",
+    "hagrid:two_up",
+    "hagrid:two_up_inverted",
+    "hagrid:xsign",
+    "asl_hg:0",
+    "asl_hg:A",
+    "asl_hg:B",
+    "asl_hg:C",
+    "asl_hg:D",
+    "asl_hg:E",
+    "asl_hg:F",
+    "asl_hg:G",
+    "asl_hg:H",
+    "asl_hg:I",
+    "asl_hg:J",
+    "asl_hg:K",
+    "asl_hg:L",
+    "asl_hg:M",
+    "asl_hg:N",
+    "asl_hg:O",
+    "asl_hg:P",
+    "asl_hg:Q",
+    "asl_hg:R",
+    "asl_hg:S",
+    "asl_hg:T",
+    "asl_hg:U",
+    "asl_hg:V",
+    "asl_hg:W",
+    "asl_hg:X",
+    "asl_hg:Y",
+    "asl_hg:Z"
+  ],
+  "seed": 22,
+  "laterality": {
+    "rule": "si h0 est Left, inverser h0_lm*_x et h0_orient; Right inchange",
+    "handedness_code": {
+      "Right": 0,
+      "Left": 1
+    },
+    "applied_at": "lecture, sans modifier le parquet"
+  },
+  "random_forest": {
+    "path": "models/random_forest_reference.joblib",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 20,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced",
+      "random_state": 22,
+      "n_jobs": -1
+    },
+    "preprocessing": {
+      "laterality": "Left mirrored into Right canonical frame at read time",
+      "handedness_code": {
+        "Right": 0,
+        "Left": 1
+      },
+      "scaler": null,
+      "missing_values": "forbidden; train usable rows must be finite"
+    },
+    "fit_s": 119.50030180000067,
+    "confidence": "predict_proba"
+  },
+  "linear_svm": {
+    "path": "models/svm_linear_reference.joblib",
+    "params": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "max_iter": 12000,
+      "random_state": 22
+    },
+    "preprocessing": {
+      "laterality": "Left mirrored into Right canonical frame at read time",
+      "handedness_code": {
+        "Right": 0,
+        "Left": 1
+      },
+      "scaler": "StandardScaler fit on train usable rows only",
+      "missing_values": "forbidden; train usable rows must be finite"
+    },
+    "fit_s": 165.77825849999863,
+    "n_iter": 184,
+    "confidence": "decision_function, pas une probabilite calibree"
+  },
+  "libraries": {
+    "python": "3.13.5",
+    "sklearn": "1.10.0",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

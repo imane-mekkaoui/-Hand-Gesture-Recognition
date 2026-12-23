@@ -1,0 +1,436 @@
+{
+  "note": "References seulement. Les images restent dans les parquet bruts.",
+  "n_classes": 60,
+  "splits": {
+    "hagrid_v2_512px": "officiels train/val/test",
+    "asl_hg": {
+      "train": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "val": [
+        "P7",
+        "P8"
+      ],
+      "test": [
+        "P9",
+        "P10"
+      ]
+    }
+  },
+  "asl_collect": {
+    "read": 36000,
+    "kept_before_dedup": 27000,
+    "excluded_digits_1_9": 9000,
+    "unknown_participant": 0,
+    "bad_images": 0
+  },
+  "hagrid_collect": {
+    "read": 89064,
+    "kept_before_dedup": 87450,
+    "excluded_no_gesture": 1614,
+    "missing_annotations": 0,
+    "bad_images": 0,
+    "missing_user": 476
+  },
+  "dedup": {
+    "n_dropped_within_split": 516,
+    "n_dropped_across_splits": 0,
+    "dropped_across_splits": [],
+    "dropped_within_split_examples": [
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_I_450.jpg",
+        "dropped": "asl_hg:P6_I_550.jpg",
+        "sha256": "002cb8d2720e38914af04e6b3acfd3b533e1e0bcfbf10b9d4aa8e51b6c95b9bc"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_420.jpg",
+        "dropped": "asl_hg:P6_V_520.jpg",
+        "sha256": "00ca59020965440c06e1ad7013a18a0160f9679a9e3be702f7bec32f62ec04a0"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_478.jpg",
+        "dropped": "asl_hg:P6_V_578.jpg",
+        "sha256": "01a3df371fb1ae756e67fb779169db4e105c6c8b06c8b809b65d5d4f8eb712fa"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P3_0_216.jpg",
+        "dropped": "asl_hg:P3_0_217.jpg",
+        "sha256": "02e42c2e0fe5775396348b5aca3fd6fb1e2be5f6dad5642775fbe77c3272cab7"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_457.jpg",
+        "dropped": "asl_hg:P6_V_557.jpg",
+        "sha256": "0328e0287bff1e61edb5ec1f615fb183c3bdc7442f3a0ac7aa88f25263ba476e"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_403.jpg",
+        "dropped": "asl_hg:P6_V_503.jpg",
+        "sha256": "04225198f62f2f471baf6be3059733188df5e4d09409c960937663aa313d2b0c"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P1_0_48.jpg",
+        "dropped": "asl_hg:P1_0_49.jpg",
+        "sha256": "04c58377aa9fd7639930c9d2f037a7dd71551c597039c18f49ec5de5d6514a9b"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_I_410.jpg",
+        "dropped": "asl_hg:P6_I_510.jpg",
+        "sha256": "060e9c88c599af9e09bbeddbcbb14b6a4bae538135e1e1edf5f2f141e5d2241e"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_492.jpg",
+        "dropped": "asl_hg:P6_V_592.jpg",
+        "sha256": "07ebf82861500e2ee0e70be78bca4cb921f1f11d782352d32e71666705df1ac5"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_I_412.jpg",
+        "dropped": "asl_hg:P6_I_512.jpg",
+        "sha256": "093b6881798a131b152ebf4b6dbcda9dc7199ca0ce7b0c6df1268b3df46da116"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_I_425.jpg",
+        "dropped": "asl_hg:P6_I_525.jpg",
+        "sha256": "0967c746b1f5b1ccdeca36c9a7c1585777e2a854b379adfe4f255f36cc5402cd"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_437.jpg",
+        "dropped": "asl_hg:P6_V_537.jpg",
+        "sha256": "09a37f484f53fd200d14f96f11a7f5b0bfab2f130863bc2df5eec92cc24e3657"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P4_L_341.jpg",
+        "dropped": "asl_hg:P4_L_342.jpg",
+        "sha256": "0aba65cbe3d1553f4edb2c73798c7541420a97b6149a916e02fde18e1e923e0d"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_J_477.jpg",
+        "dropped": "asl_hg:P5_J_478.jpg",
+        "sha256": "0ac654840e24c887ec6fbad9af8008fe453244103494bc41c9cdd095670a0e1f"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "hagrid:35947473-8a3a-43a1-92e6-93356c9c2a23",
+        "dropped": "hagrid:9fb824af-c3c4-4da0-aae5-0f9eef627e43",
+        "sha256": "0bfef9bc514cd1406c5670f8a123ab55c8754b79866ef040d777c6d9740c1e24"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P6_V_524.jpg",
+        "dropped": "asl_hg:P5_V_424.jpg",
+        "sha256": "0da2d2be41170228f6fd1d3e695ee15e655bc2ce9dbb7fbcc0dfe8cc2ef23527"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_467.jpg",
+        "dropped": "asl_hg:P6_V_567.jpg",
+        "sha256": "0f99edb6b2473ec0e2e65481fe0b93fa483c821181c76ee492369c24ae2f5155"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P3_0_272.jpg",
+        "dropped": "asl_hg:P3_0_273.jpg",
+        "sha256": "0fe5d75c763b64e8d4079b34bf933b43b9868572b724cad13e3f1fc96d795238"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_490.jpg",
+        "dropped": "asl_hg:P6_V_590.jpg",
+        "sha256": "101a5e798d5296b22533b2149544de8e3d67a133ede46fcfccebc3e72f66e640"
+      },
+      {
+        "reason": "duplicate_within_split",
+        "split": "train",
+        "kept": "asl_hg:P5_V_480.jpg",
+        "dropped": "asl_hg:P6_V_580.jpg",
+        "sha256": "1042a5b5f14b702c4bb4d765cc78957dcb53c4f2b4ae116ea410f5ca468a94e6"
+      }
+    ]
+  },
+  "verification": {
+    "ok": true,
+    "n_rows": 113934,
+    "n_classes_present": 60,
+    "datasets": [
+      "asl_hg",
+      "hagrid_v2_512px"
+    ],
+    "hash_overlap_counts": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "hash_overlap_examples": {
+      "train_val": [],
+      "train_test": [],
+      "val_test": []
+    },
+    "subject_overlap": {
+      "asl_hg": {
+        "train_val": [],
+        "train_test": [],
+        "val_test": []
+      },
+      "hagrid_v2_512px": {
+        "train_val": [],
+        "train_test": [],
+        "val_test": []
+      }
+    },
+    "missing_classes": {
+      "train": [],
+      "val": [],
+      "test": []
+    },
+    "duplicate_sample_ids": [],
+    "remaining_hash_duplicates": [],
+    "split_totals": {
+      "train": 98335,
+      "val": 6994,
+      "test": 8605
+    },
+    "dataset_split_totals": {
+      "asl_hg": {
+        "train": 15850,
+        "val": 5344,
+        "test": 5305
+      },
+      "hagrid_v2_512px": {
+        "train": 82485,
+        "val": 1650,
+        "test": 3300
+      }
+    },
+    "counts": {
+      "train": {
+        "hagrid:call": 2500,
+        "hagrid:dislike": 2500,
+        "hagrid:fist": 2498,
+        "hagrid:four": 2500,
+        "hagrid:grabbing": 2500,
+        "hagrid:grip": 2500,
+        "hagrid:hand_heart": 2500,
+        "hagrid:hand_heart2": 2500,
+        "hagrid:holy": 2500,
+        "hagrid:like": 2500,
+        "hagrid:little_finger": 2500,
+        "hagrid:middle_finger": 2500,
+        "hagrid:mute": 2500,
+        "hagrid:ok": 2500,
+        "hagrid:one": 2500,
+        "hagrid:palm": 2498,
+        "hagrid:peace": 2497,
+        "hagrid:peace_inverted": 2498,
+        "hagrid:point": 2500,
+        "hagrid:rock": 2499,
+        "hagrid:stop": 2500,
+        "hagrid:stop_inverted": 2499,
+        "hagrid:take_picture": 2500,
+        "hagrid:three": 2498,
+        "hagrid:three2": 2498,
+        "hagrid:three3": 2500,
+        "hagrid:three_gun": 2500,
+        "hagrid:thumb_index": 2500,
+        "hagrid:thumb_index2": 2500,
+        "hagrid:timeout": 2500,
+        "hagrid:two_up": 2500,
+        "hagrid:two_up_inverted": 2500,
+        "hagrid:xsign": 2500,
+        "asl_hg:0": 579,
+        "asl_hg:A": 594,
+        "asl_hg:B": 600,
+        "asl_hg:C": 587,
+        "asl_hg:D": 596,
+        "asl_hg:E": 591,
+        "asl_hg:F": 600,
+        "asl_hg:G": 589,
+        "asl_hg:H": 598,
+        "asl_hg:I": 495,
+        "asl_hg:J": 596,
+        "asl_hg:K": 596,
+        "asl_hg:L": 596,
+        "asl_hg:M": 597,
+        "asl_hg:N": 592,
+        "asl_hg:O": 596,
+        "asl_hg:P": 592,
+        "asl_hg:Q": 598,
+        "asl_hg:R": 586,
+        "asl_hg:S": 599,
+        "asl_hg:T": 598,
+        "asl_hg:U": 597,
+        "asl_hg:V": 499,
+        "asl_hg:W": 599,
+        "asl_hg:X": 590,
+        "asl_hg:Y": 591,
+        "asl_hg:Z": 599
+      },
+      "val": {
+        "hagrid:call": 50,
+        "hagrid:dislike": 50,
+        "hagrid:fist": 50,
+        "hagrid:four": 50,
+        "hagrid:grabbing": 50,
+        "hagrid:grip": 50,
+        "hagrid:hand_heart": 50,
+        "hagrid:hand_heart2": 50,
+        "hagrid:holy": 50,
+        "hagrid:like": 50,
+        "hagrid:little_finger": 50,
+        "hagrid:middle_finger": 50,
+        "hagrid:mute": 50,
+        "hagrid:ok": 50,
+        "hagrid:one": 50,
+        "hagrid:palm": 50,
+        "hagrid:peace": 50,
+        "hagrid:peace_inverted": 50,
+        "hagrid:point": 50,
+        "hagrid:rock": 50,
+        "hagrid:stop": 50,
+        "hagrid:stop_inverted": 50,
+        "hagrid:take_picture": 50,
+        "hagrid:three": 50,
+        "hagrid:three2": 50,
+        "hagrid:three3": 50,
+        "hagrid:three_gun": 50,
+        "hagrid:thumb_index": 50,
+        "hagrid:thumb_index2": 50,
+        "hagrid:timeout": 50,
+        "hagrid:two_up": 50,
+        "hagrid:two_up_inverted": 50,
+        "hagrid:xsign": 50,
+        "asl_hg:0": 199,
+        "asl_hg:A": 200,
+        "asl_hg:B": 194,
+        "asl_hg:C": 200,
+        "asl_hg:D": 200,
+        "asl_hg:E": 199,
+        "asl_hg:F": 200,
+        "asl_hg:G": 199,
+        "asl_hg:H": 183,
+        "asl_hg:I": 200,
+        "asl_hg:J": 200,
+        "asl_hg:K": 190,
+        "asl_hg:L": 190,
+        "asl_hg:M": 198,
+        "asl_hg:N": 192,
+        "asl_hg:O": 200,
+        "asl_hg:P": 200,
+        "asl_hg:Q": 200,
+        "asl_hg:R": 200,
+        "asl_hg:S": 200,
+        "asl_hg:T": 200,
+        "asl_hg:U": 200,
+        "asl_hg:V": 200,
+        "asl_hg:W": 200,
+        "asl_hg:X": 200,
+        "asl_hg:Y": 200,
+        "asl_hg:Z": 200
+      },
+      "test": {
+        "hagrid:call": 100,
+        "hagrid:dislike": 100,
+        "hagrid:fist": 100,
+        "hagrid:four": 100,
+        "hagrid:grabbing": 100,
+        "hagrid:grip": 100,
+        "hagrid:hand_heart": 100,
+        "hagrid:hand_heart2": 100,
+        "hagrid:holy": 100,
+        "hagrid:like": 100,
+        "hagrid:little_finger": 100,
+        "hagrid:middle_finger": 100,
+        "hagrid:mute": 100,
+        "hagrid:ok": 100,
+        "hagrid:one": 100,
+        "hagrid:palm": 100,
+        "hagrid:peace": 100,
+        "hagrid:peace_inverted": 100,
+        "hagrid:point": 100,
+        "hagrid:rock": 100,
+        "hagrid:stop": 100,
+        "hagrid:stop_inverted": 100,
+        "hagrid:take_picture": 100,
+        "hagrid:three": 100,
+        "hagrid:three2": 100,
+        "hagrid:three3": 100,
+        "hagrid:three_gun": 100,
+        "hagrid:thumb_index": 100,
+        "hagrid:thumb_index2": 100,
+        "hagrid:timeout": 100,
+        "hagrid:two_up": 100,
+        "hagrid:two_up_inverted": 100,
+        "hagrid:xsign": 100,
+        "asl_hg:0": 197,
+        "asl_hg:A": 192,
+        "asl_hg:B": 196,
+        "asl_hg:C": 199,
+        "asl_hg:D": 196,
+        "asl_hg:E": 198,
+        "asl_hg:F": 200,
+        "asl_hg:G": 197,
+        "asl_hg:H": 197,
+        "asl_hg:I": 198,
+        "asl_hg:J": 199,
+        "asl_hg:K": 195,
+        "asl_hg:L": 191,
+        "asl_hg:M": 199,
+        "asl_hg:N": 195,
+        "asl_hg:O": 199,
+        "asl_hg:P": 198,
+        "asl_hg:Q": 192,
+        "asl_hg:R": 195,
+        "asl_hg:S": 199,
+        "asl_hg:T": 198,
+        "asl_hg:U": 198,
+        "asl_hg:V": 195,
+        "asl_hg:W": 197,
+        "asl_hg:X": 197,
+        "asl_hg:Y": 191,
+        "asl_hg:Z": 197
+      }
+    }
+  },
+  "reference_loading": {
+    "ok": true,
+    "checked": 12,
+    "errors": []
+  },
+  "raw_parquet_intact": true
+}
