@@ -52,6 +52,8 @@ Les modèles de référence sont déjà sauvegardés :
 
 L'application ne réentraîne jamais ces modèles.
 
+Le document technique du projet est dans `docs/document_technique.pdf`.
+
 ## Performances déjà validées
 
 Sur les images du test où MediaPipe a détecté au moins une main :
