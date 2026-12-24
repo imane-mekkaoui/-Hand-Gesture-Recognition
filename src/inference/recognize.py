@@ -52,6 +52,41 @@ MODEL_LABELS = {
     "svm": "SVM linéaire",
     "rf": "Random Forest",
 }
+OVERLAY_GESTURE_LABELS = {
+    "call": "appel telephonique",
+    "dislike": "pouce vers le bas",
+    "fist": "poing",
+    "four": "quatre",
+    "grabbing": "saisie",
+    "grip": "prise",
+    "hand_heart": "coeur avec les mains",
+    "hand_heart2": "coeur avec les mains",
+    "holy": "mains jointes",
+    "like": "pouce vers le haut",
+    "little_finger": "auriculaire",
+    "middle_finger": "majeur",
+    "mute": "silence",
+    "ok": "OK",
+    "one": "un",
+    "palm": "paume",
+    "peace": "paix",
+    "peace_inverted": "paix inversee",
+    "point": "pointer",
+    "rock": "rock",
+    "stop": "stop",
+    "stop_inverted": "stop inverse",
+    "take_picture": "prendre une photo",
+    "three": "trois",
+    "three2": "trois",
+    "three3": "trois",
+    "three_gun": "pistolet a trois doigts",
+    "thumb_index": "pouce et index",
+    "thumb_index2": "pouce et index",
+    "timeout": "temps mort",
+    "two_up": "deux doigts",
+    "two_up_inverted": "deux doigts inverses",
+    "xsign": "croix",
+}
 RECOGNITION_MODES = {
     "letters": "Lettres",
     "gestures": "Gestes",
@@ -66,12 +101,12 @@ STATIC_PATH_MAX = 0.28
 MOTION_PATH_MIN = 0.55
 CAPTURE_SECONDS = 2.0
 MIN_MOTION_FRAMES = 6
-LIVE_BUFFER_FRAMES = 36
+LIVE_BUFFER_FRAMES = 48
 HOLD_SECONDS = 0.45
 LIVE_STREAM_HOST = "0.0.0.0"
 LIVE_STREAM_PORTS = range(8530, 8540)
 PREVIEW_JPEG_QUALITY = 70
-MOTION_WAIT_SECONDS = 1.25
+MOTION_WAIT_SECONDS = 3.0
 STATIC_HOLD_SECONDS = 0.45
 DETECT_INTERVAL = 0.08
 VOTE_WINDOW = 5
@@ -497,6 +532,21 @@ def path_length(points: np.ndarray) -> float:
     return float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum())
 
 
+def _stroke_samples(samples: list[dict], key: str) -> list[dict]:
+    if len(samples) < MIN_MOTION_FRAMES:
+        return samples
+    start = np.array(samples[0][key], dtype=np.float64)
+    moved = None
+    for index, sample in enumerate(samples):
+        point = np.array(sample[key], dtype=np.float64)
+        if float(np.linalg.norm(point - start)) >= 0.12:
+            moved = index
+            break
+    if moved is None:
+        return samples
+    return samples[max(0, moved - 2) :]
+
+
 def _majority_pose(samples: list[dict]) -> str | None:
     start = samples[: max(2, len(samples) // 4)]
     votes = [sample["pose"] for sample in start]
@@ -510,6 +560,7 @@ def _majority_pose(samples: list[dict]) -> str | None:
 def is_clear_j(samples: list[dict]) -> bool:
     if _majority_pose(samples) != "I":
         return False
+    samples = _stroke_samples(samples, "pinky")
     pinky = np.array([sample["pinky"] for sample in samples], dtype=np.float64)
     index = np.array([sample["index"] for sample in samples], dtype=np.float64)
     length = path_length(pinky)
@@ -532,6 +583,7 @@ def is_clear_j(samples: list[dict]) -> bool:
 def is_clear_z(samples: list[dict]) -> bool:
     if _majority_pose(samples) != "D":
         return False
+    samples = _stroke_samples(samples, "index")
     index = np.array([sample["index"] for sample in samples], dtype=np.float64)
     pinky = np.array([sample["pinky"] for sample in samples], dtype=np.float64)
     length = path_length(index)
@@ -745,18 +797,30 @@ def _draw_live_overlay(bgr, hands: list[dict], label: str | None):
         for x, y in points:
             cv2.circle(bgr, (x, y), 4, (56, 168, 232), -1)
     if label:
-        cv2.rectangle(bgr, (0, 0), (width, 42), (23, 63, 54), -1)
+        cv2.rectangle(bgr, (0, 0), (width, 58), (23, 63, 54), -1)
         cv2.putText(
             bgr,
             label,
-            (12, 28),
+            (14, 40),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.75,
+            1.05,
             (247, 245, 242),
             2,
             cv2.LINE_AA,
         )
     return bgr
+
+
+def _hands_for_mirrored_preview(hands: list[dict]) -> list[dict]:
+    mirrored = []
+    for hand in hands:
+        item = dict(hand)
+        item["landmarks"] = [
+            {**point, "x": 1.0 - float(point["x"])}
+            for point in (hand.get("landmarks") or [])
+        ]
+        mirrored.append(item)
+    return mirrored
 
 
 def _encode_preview_jpeg(rgb: np.ndarray) -> bytes | None:
@@ -766,7 +830,10 @@ def _encode_preview_jpeg(rgb: np.ndarray) -> bytes | None:
         hands = list(_CAPTURE["overlay_hands"])
         label = _CAPTURE["overlay_label"]
     bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
-    annotated = _draw_live_overlay(bgr, hands, label)
+    # Mirror the live preview so it behaves like a mirror.
+    # Recognition keeps the original camera frame.
+    bgr = cv2.flip(bgr, 1)
+    annotated = _draw_live_overlay(bgr, _hands_for_mirrored_preview(hands), label)
     ok, encoded = cv2.imencode(
         ".jpg",
         annotated,
@@ -1219,15 +1286,18 @@ def start_live_recognition(
                     motion_samples = []
                     votes = []
                     shown_label = None
+                just_armed = False
                 if pose_streak >= POSE_ARM_FRAMES and pose in {"I", "D"}:
                     if motion_armed != pose:
                         motion_armed = pose
                         motion_since = now
                         motion_samples = list(samples[-POSE_ARM_FRAMES:])
-                    elif samples:
-                        motion_samples.append(samples[-1])
-                        if len(motion_samples) > LIVE_BUFFER_FRAMES:
-                            motion_samples = motion_samples[-LIVE_BUFFER_FRAMES:]
+                        just_armed = True
+                # Keep recording after I/D: the J/Z stroke leaves the start pose.
+                if motion_armed in {"I", "D"} and samples and not just_armed:
+                    motion_samples.append(samples[-1])
+                    if len(motion_samples) > LIVE_BUFFER_FRAMES:
+                        motion_samples = motion_samples[-LIVE_BUFFER_FRAMES:]
 
                 tracked = motion_samples if motion_armed in {"I", "D"} else samples
                 motion = interpret_letter_motion(tracked) if tracked else "unclear"
@@ -1272,7 +1342,11 @@ def start_live_recognition(
                     wait_limit = MOTION_WAIT_SECONDS
                     remaining = max(0, int(wait_limit - wait_elapsed + 0.999))
                     if wait_elapsed < wait_limit:
-                        overlay_label = "Maintenez I ou D, puis faites le mouvement"
+                        overlay_label = (
+                            "Bougez le petit doigt pour J"
+                            if motion_armed == "I"
+                            else "Dessinez Z avec l'index"
+                        )
                         with _LIVE_RECOG_LOCK:
                             if _LIVE_RECOG["state"] != "holding" or _LIVE_RECOG["remaining"] != remaining:
                                 _LIVE_RECOG["state"] = "holding"
@@ -1398,7 +1472,7 @@ def start_live_recognition(
                     if winner != result.get("gesture"):
                         result = dict(result)
                         result["gesture"] = winner
-                    overlay_label = str(winner).replace("_", " ")
+                    overlay_label = OVERLAY_GESTURE_LABELS.get(winner, str(winner).replace("_", " "))
                     shown_label = winner
                 else:
                     overlay_label = "Resultat incertain"

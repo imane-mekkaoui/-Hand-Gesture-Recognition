@@ -95,9 +95,31 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .block-container {padding-top: 1.6rem; padding-bottom: 2.5rem; max-width: 1180px;}
+    .block-container {padding-top: 1.1rem; padding-bottom: 2.5rem; max-width: 1280px;}
     h1 {letter-spacing: -0.02em;}
     [data-testid="stSidebar"] {display: none;}
+    .live-preview-wrap img {
+        width: 100%;
+        max-height: min(42vh, 340px);
+        object-fit: contain;
+        border-radius: 12px;
+        display: block;
+        background: #111;
+    }
+    .live-result-panel {
+        background: #ffffff;
+        border: 1px solid #d9e4de;
+        border-radius: 16px;
+        padding: 1.15rem 1.2rem 1.25rem 1.2rem;
+        min-height: 220px;
+        box-shadow: 0 8px 24px rgba(23, 63, 54, 0.06);
+        position: sticky;
+        top: 0.8rem;
+    }
+    .live-result-panel .gesture-name {
+        font-size: 2.7rem;
+        line-height: 1.15;
+    }
     .hero {
         background: linear-gradient(135deg, #173f36 0%, #1f6f5b 100%);
         color: #f7f5f2;
@@ -127,7 +149,7 @@ st.markdown(
         box-shadow: 0 8px 24px rgba(23, 63, 54, 0.06);
     }
     .gesture-name {
-        font-size: 2.2rem;
+        font-size: 2.4rem;
         font-weight: 700;
         color: #173f36;
         margin: 0.15rem 0 0.4rem 0;
@@ -177,9 +199,10 @@ def render_live_preview() -> None:
         host = "127.0.0.1"
     st.markdown(
         f"""
-        <img src="{live_preview_url(host)}" alt="Caméra en direct"
-             style="width:100%; border-radius:12px; display:block; background:#111; min-height:240px;" />
-        <p style="text-align:center; color:#5b675f; margin:0.45rem 0 0.2rem 0;">Caméra en direct</p>
+        <div class="live-preview-wrap">
+            <img src="{live_preview_url(host)}" alt="Caméra en direct" />
+            <p style="text-align:center; color:#5b675f; margin:0.45rem 0 0.2rem 0;">Caméra en direct</p>
+        </div>
         """,
         unsafe_allow_html=True,
     )
@@ -226,7 +249,7 @@ def render_result(result: dict) -> None:
 
     st.markdown(
         f"""
-        <div class="result-card">
+        <div class="result-card live-result-panel">
             <div class="muted">{caption}</div>
             <div class="gesture-name">{shown_name}</div>
         </div>
@@ -272,18 +295,35 @@ def live_camera_panel(recognition_mode: str) -> None:
 
     if snapshot["result"] is not None:
         render_result(snapshot["result"])
-    elif snapshot["state"] == "holding":
-        st.info("Analyse en cours")
-        if recognition_mode == "letters":
-            st.caption(
-                "Maintenez la position initiale, puis effectuez le mouvement si c'est un J ou un Z."
-            )
+        return
+
+    if snapshot["state"] == "holding":
+        title = "Analyse en cours"
+        remaining = snapshot.get("remaining") or 0
+        detail = (
+            "Si c'est un J, bougez le petit doigt. Si c'est un Z, dessinez avec l'index."
+            if recognition_mode == "letters"
+            else "Gardez le geste visible."
+        )
+        if recognition_mode == "letters" and remaining:
+            detail = f"{detail} Encore {remaining} s."
     elif recognition_mode == "letters":
-        st.info("Analyse en cours")
-        st.caption("Montrez la lettre. Pour J, partez de I. Pour Z, partez de D.")
+        title = "Montrez la lettre"
+        detail = "Pour J, partez de I. Pour Z, partez de D."
     else:
-        st.info("Analyse en cours")
-        st.caption("Montrez le geste, avec une ou deux mains.")
+        title = "Montrez le geste"
+        detail = "Une ou deux mains, bien visibles."
+
+    st.markdown(
+        f"""
+        <div class="live-result-panel">
+            <div class="muted">Résultat</div>
+            <div class="gesture-name">{title}</div>
+            <div class="muted">{detail}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 resources = cached_resources()
@@ -305,30 +345,40 @@ if "recognition_mode_label" not in st.session_state:
     st.session_state.recognition_mode_label = "Gestes"
 st.session_state.model_key = "svm" if st.session_state.model_label == "SVM" else "rf"
 
-st.markdown(
-    """
-    <div class="hero">
-        <h1 style="margin:0; color:#f7f5f2;">Hand Gesture Recognition</h1>
-        <p>
-            Choisissez Lettres ou Gestes, montrez votre main, puis découvrez le résultat.
-            Aucune connaissance technique n'est nécessaire.
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-st.subheader("Comment ça marche ?")
-st.markdown(
-    """
-    <div class="steps">
-        <div class="step"><strong>1.</strong> Choisissez Lettres ou Gestes.</div>
-        <div class="step"><strong>2.</strong> Importez une photo ou utilisez la caméra.</div>
-        <div class="step"><strong>3.</strong> Découvrez la lettre ou le geste reconnu.</div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+camera_focus = bool(st.session_state.get("live_camera_on"))
+if camera_focus:
+    st.markdown(
+        """
+        <div class="hero" style="padding:0.9rem 1.2rem; margin-bottom:0.8rem;">
+            <h1 style="margin:0; color:#f7f5f2; font-size:1.7rem;">Hand Gesture Recognition</h1>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown(
+        """
+        <div class="hero">
+            <h1 style="margin:0; color:#f7f5f2;">Hand Gesture Recognition</h1>
+            <p>
+                Choisissez Lettres ou Gestes, montrez votre main, puis découvrez le résultat.
+                Aucune connaissance technique n'est nécessaire.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.subheader("Comment ça marche ?")
+    st.markdown(
+        """
+        <div class="steps">
+            <div class="step"><strong>1.</strong> Choisissez Lettres ou Gestes.</div>
+            <div class="step"><strong>2.</strong> Importez une photo ou utilisez la caméra.</div>
+            <div class="step"><strong>3.</strong> Découvrez la lettre ou le geste reconnu.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 st.radio(
     "Que voulez-vous reconnaître ?",
@@ -437,8 +487,11 @@ else:
             resources["classes"],
         )
         set_live_analysis(st.session_state.live_analysis_on)
-        render_live_preview()
-        live_camera_panel(recognition_mode)
+        preview_col, result_col = st.columns([1.15, 0.85], gap="large")
+        with preview_col:
+            render_live_preview()
+        with result_col:
+            live_camera_panel(recognition_mode)
     else:
         st.info("Cliquez sur Démarrer pour ouvrir la caméra.")
 
@@ -490,10 +543,11 @@ if not webcam_mode:
 if st.session_state.result is not None and current_image is not None:
     render_result(st.session_state.result)
 
-st.divider()
-st.subheader("Quelques conseils")
-st.markdown(
-    """
+if not camera_focus:
+    st.divider()
+    st.subheader("Quelques conseils")
+    st.markdown(
+        """
 - Gardez votre main entièrement visible.
 - Évitez les endroits sombres.
 - Placez votre main devant un arrière-plan dégagé.
@@ -502,8 +556,8 @@ st.markdown(
 - Pour J, maintenez la forme I puis bougez le petit doigt.
 - Pour Z, maintenez la forme D puis dessinez un Z avec l'index.
 - Si le mouvement est incomplet, recommencez depuis la position initiale.
-    """
-)
+        """
+    )
 
 with st.expander("À propos du projet"):
     st.markdown(
