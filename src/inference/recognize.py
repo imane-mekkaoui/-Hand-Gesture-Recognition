@@ -22,6 +22,11 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "features"))
 
+if __package__:
+    from .preprocess import process
+else:
+    from preprocess import process
+
 from geometric_features import (  # noqa: E402
     CLASSICAL_FEATURE_NAMES,
     apply_h0_laterality_correction,
@@ -170,6 +175,7 @@ _LANDMARKER_LOCK = threading.Lock()
 
 def detect_ordered_hands(rgb: np.ndarray, landmarkers: dict) -> tuple[list[dict], bool]:
     """Detecte les mains. Si aucune main n'est vue, reessaie avec le padding ASL."""
+    rgb = process(rgb, *landmarkers.get("options", ()))
     with _LANDMARKER_LOCK:
         result = detect_hands(landmarkers["standard"], rgb)
         hands = order_detected_hands(result)
@@ -185,19 +191,9 @@ def detect_ordered_hands(rgb: np.ndarray, landmarkers: dict) -> tuple[list[dict]
         return remap_padded_hands(hands, width, height, border), True
 
 
-def _rgb_for_live_detect(rgb: np.ndarray) -> np.ndarray:
-    import cv2
-
-    height, width = rgb.shape[:2]
-    if width <= 320:
-        return rgb
-    new_height = max(1, int(height * 320 / width))
-    return cv2.resize(rgb, (320, new_height), interpolation=cv2.INTER_AREA)
-
-
 def detect_live_hands(rgb: np.ndarray, landmarkers: dict, allow_padding: bool) -> list[dict]:
     """Detection allegee pour le flux live. Le padding ASL n'est tente que si demande."""
-    small = _rgb_for_live_detect(rgb)
+    small = process(rgb, *landmarkers.get("options", ()))
     with _LANDMARKER_LOCK:
         result = detect_hands(landmarkers["standard"], small)
         hands = order_detected_hands(result)

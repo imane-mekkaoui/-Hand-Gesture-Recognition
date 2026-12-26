@@ -10,3 +10,4 @@ _preview_check.jpg
 datasets/raw/
 datasets/features/
 datasets/landmarks/
+.venv313/

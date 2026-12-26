@@ -33,17 +33,17 @@ datasets/raw/leapGestRecog/
 datasets/raw/hagrid_v2_512px/
 ```
 
-Dans le dossier du projet :
+Avec uv installé, créer un environnement Python 3.13 neuf. Si .venv313 contient déjà les dépendances, passer directement au lancement. Les modèles exigent scikit-learn 1.10.0.
 
 ```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+uv venv --python 3.13 --seed .venv313
+.\.venv313\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 ## Lancement
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv313\Scripts\python.exe -m streamlit run app.py
 ```
 
 L'application s'ouvre ensuite dans le navigateur. Le premier chargement peut prendre quelques secondes, surtout pour le Random Forest.
@@ -85,3 +85,44 @@ Sur les images du test où MediaPipe a détecté au moins une main :
 - ASL-HG est plus difficile que HaGRID.
 - Le chiffre ASL `0` reste très mal reconnu.
 - Les gestes à deux mains restent plus fragiles, car le modèle de référence utilise surtout la première main retenue.
+
+## Évaluer les prétraitements
+
+Les commandes suivantes utilisent PowerShell à la racine du dépôt. Le test ASL-HG téléchargé localement est ignoré par Git. Sur une autre machine, récupérer le fichier public avant la première exécution.
+
+~~~powershell
+$dir = "datasets/raw/asl_hg_hf/data"
+New-Item -ItemType Directory -Force -Path $dir
+curl.exe -fL https://huggingface.co/datasets/juanjodurillo/asl-hg/resolve/main/data/test-00000-of-00001.parquet -o "$dir/test-00000-of-00001.parquet"
+~~~
+
+~~~powershell
+$python = ".\.venv313\Scripts\python.exe"
+& $python -m unittest test_preprocess
+& $python -m src.evaluate --n 4 --out reports/reproduction
+~~~
+
+Le script contrôle chaque empreinte, puis compare les quatre variantes sur quatre exemples par sujet et par classe (216 images, graine 22). Le SVM compare les 60 classes sans marge de recadrage. Les échecs comptent dans l’exactitude. Les métriques macro portent sur les classes vraies. Le temps inclut la première passe caméra et le classement éventuel, hors décodage et interface. Les fichiers de référence sont dans reports/preprocessing (metrics.csv, predictions.csv, comparison.png et examples.png).
+
+Pour toutes les images ASL-HG, utiliser --n 0. Pour les 8 605 images, fournir aussi datasets/raw/hagrid_v2_512px/test/test-00000-of-00001.parquet conforme au catalogue, puis lancer la commande suivante.
+
+~~~powershell
+& $python -m src.evaluate --all-sources --n 0 --out reports/full
+~~~
+
+Dans Streamlit, ouvrir « Prétraitements avant détection » avant de démarrer la caméra. Les deux cases sont indépendantes. Landweber précède CLAHE et utilise par défaut un flou horizontal de sept pixels. Les réglages sont communs aux photos et au direct. Les deux filtres sont désactivés par défaut.
+
+## Reconstruire les données et entraîner les modèles
+
+Ces commandes demandent les trois corpus complets, y compris les annotations HaGRID par partition. Le fichier de test seul suffit pour la comparaison précédente. Utiliser une copie de travail pour régénérer les tables et rapports. Le dernier script sélectionne les paramètres sur la validation et évalue les deux modèles sur le test. Il écrit reports/classical_train_results.json et conserve les modèles Joblib livrés.
+
+~~~powershell
+$python = ".\.venv313\Scripts\python.exe"
+$env:MPLBACKEND = "Agg"
+& $python src/data/exploration.py
+& $python src/data/prepare.py
+& $python src/features/mediapipe_probe.py extract-hagrid
+& $python src/features/mediapipe_probe.py extract-asl
+& $python src/features/geometric_features.py
+& $python src/models/classical_train.py
+~~~

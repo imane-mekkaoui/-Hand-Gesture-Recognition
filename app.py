@@ -326,7 +326,7 @@ def live_camera_panel(recognition_mode: str) -> None:
     )
 
 
-resources = cached_resources()
+resources = cached_resources().copy()
 
 if "result" not in st.session_state:
     st.session_state.result = None
@@ -379,6 +379,18 @@ else:
         """,
         unsafe_allow_html=True,
     )
+
+with st.expander("Prétraitements avant détection"):
+    locked = st.session_state.live_camera_on
+    if locked:
+        st.caption("Arrêtez la caméra pour modifier les réglages.")
+    restore = st.checkbox("Déconvolution de Landweber", disabled=locked)
+    length = st.slider("Longueur du flou (pixels)", 3, 21, 7, 2, disabled=locked or not restore)
+    angle = st.slider("Direction du flou (degrés)", 0, 179, 0, disabled=locked or not restore)
+    clahe = st.checkbox("Contraste local (CLAHE)", disabled=locked)
+options = (restore, clahe, length, angle)
+resources["landmarkers"] = dict(resources["landmarkers"], options=options)
+
 
 st.radio(
     "Que voulez-vous reconnaître ?",
@@ -499,7 +511,7 @@ if not webcam_mode:
     result_key = (
         None
         if current_key is None
-        else f"{current_key}:{st.session_state.model_key}:{recognition_mode}"
+        else f"{current_key}:{st.session_state.model_key}:{recognition_mode}:{options}"
     )
     recognize_label = (
         "Reconnaître la lettre" if recognition_mode == "letters" else "Reconnaître le geste"

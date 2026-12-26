@@ -344,7 +344,7 @@ def main() -> None:
     print("FINAL_RESULTS_START", flush=True)
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     print("FINAL_RESULTS_END", flush=True)
-    out_path = Path(r"C:\Users\dell\AppData\Local\Temp\classical_train_results.json")
+    out_path = ROOT / "reports" / "classical_train_results.json"
     out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
